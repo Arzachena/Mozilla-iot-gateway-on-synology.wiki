@@ -14,9 +14,12 @@ If yes, go to the Synology Download Center: https://www.synology.com/en-us/suppo
 Run Docker, select Registry and search for mozillaiot/gateway. Click Download and select latest.
 ## Launch container without usb access (and without restart=true)
 Select Image and click on Launch.
+
 Click on Advanced Settings. On the first tab do nothing (if you select Enable auto-restart, it seems to interfere with removing the container - which we will need to do later)
+
 Open the File Station app and Create New Shared Folder and make a shared folder where the gateway will store all it's files and logs, etc.
 (back to Docker) On the Volume tab, select Add Folder, and select the shared folder that you created in the previous step. In the Mount path box type /home/node/.mozilla-iot.
+
 In the Network tab select Use the same network as Docker Host.
 Click Next, Click Apply.
 ## Export settings
