@@ -7,6 +7,8 @@ Open Control Panel and click on Info Center. Note the Model name.
 Go to [http://www.jadahl.com/drivers_6.2/](http://www.jadahl.com/drivers_6.2/) and download the drivers for your model and unzip.
 Go to Synology Package Center and click on Manual Install and select the UsbSerialDrivers***.spk file.
 ## Install docker
+Find Docker in the Package Center and install it.
+If you can't see Docker in the Package Center
 ## Download Gateway docker image
 ## Launch container without usb access (and without restart=true)
 ## Export settings
