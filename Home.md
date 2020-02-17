@@ -22,6 +22,7 @@ Click Next, Click Apply.
 ## Export settings
 When the container is up and running (i.e. after a minute or two), click on Container, select mozillaiot-gateway1 and click on Settings, Export. Select Destination, Export to local computer, and save it somewhere.
 ## Delete container
+Click on Action, Stop, and when it has stopped click on Action, Delete. Then wait for the container to disappear (usually takes several minutes)
 ## Edit usb access (and restart=true) into settings
 ## Launch container using imported settings
 
