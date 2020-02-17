@@ -8,7 +8,8 @@ Go to [http://www.jadahl.com/drivers_6.2/](http://www.jadahl.com/drivers_6.2/) a
 Go to Synology Package Center and click on Manual Install and select the UsbSerialDrivers***.spk file.
 ## Install docker
 Find Docker in the Package Center and install it.
-If you can't see Docker in the Package Center
+If you can't see Docker in the Package Center, does your Nas model have the word "play" at the end of it (e.g. DS416Play)?
+If yes, go to the Synology Download Center: https://www.synology.com/en-us/support/download. From the device type, select 4-bay and for the model, select one which is similar to yours (for DS416Play this would be DS415+). Find Docker in the package list and download the spk file. Now go to the Package Center on your DS416Play and click the Manual Install button.
 ## Download Gateway docker image
 ## Launch container without usb access (and without restart=true)
 ## Export settings
