@@ -9,7 +9,7 @@ Go to Synology Package Center and click on Manual Install and select the UsbSeri
 ## Install docker
 Find Docker in the Package Center and install it.
 
-If you can't see Docker in the Package Center, check [here](https://www.synology.com/en-us/dsm/packages/Docker) and look for a model which is similar to yours (e.g. for DS416Play this would be DS415+). Go to the Synology Download Center: https://www.synology.com/en-us/support/download. From the device type, select 4-bay and for the model, select one which is similar to yours . Find Docker in the package list and download the spk file. Now go to the Package Center on your DS416Play and click the Manual Install button.
+If you can't see Docker in the Package Center, check [here](https://www.synology.com/en-us/dsm/packages/Docker) and look for a model which is similar to yours (e.g. for DS416Play this would be DS415+). Go to the [Synology Download Center](https://www.synology.com/en-us/support/download). From the device type, select 4-bay and for the model, select the ``one which is similar to yours . Find Docker in the package list and download the spk file. Now go to the Package Center on your DS416Play and click the Manual Install button.
 ## Download Gateway docker image
 Run Docker, select Registry and search for mozillaiot/gateway. Click Download and select latest.
 ## Launch container without usb access (and without restart=true)
@@ -28,8 +28,11 @@ When the container is up and running (i.e. after a minute or two), click on Cont
 Click on Action, Stop, and when it has stopped click on Action, Delete. Then wait for the container to disappear (usually takes several minutes).
 ## Edit usb access (and restart=true) into settings
 Open the exported Settings file with a text editor (e.g. Notepad) and replace the line:    
+````
    "devices" : null,
+````
 with:    
+````
    "devices" : [
       {
          "CgroupPermissions" : "rwm",
@@ -37,7 +40,7 @@ with:
          "PathOnHost" : "/dev/ttyACM0"
       }
    ],
-
+````
 
 ## Launch container using imported settings
 
