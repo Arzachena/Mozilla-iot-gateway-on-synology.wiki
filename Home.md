@@ -27,6 +27,21 @@ When the container is up and running (i.e. after a minute or two), click on Cont
 ## Delete container
 Click on Action, Stop, and when it has stopped click on Action, Delete. Then wait for the container to disappear (usually takes several minutes).
 ## Edit usb access (and restart=true) into settings
+Open the exported Settings file with a text editor (e.g. Notepad) and replace the line:    
+   "devices" : null,
+with:    
+   "devices" : [
+      {
+         "CgroupPermissions" : "rwm",
+         "PathInContainer" : "/dev/ttyACM0",
+         "PathOnHost" : "/dev/ttyACM0"
+      }
+   ],
+
+
 ## Launch container using imported settings
 
 
+## Notes
+If you unplug and replug your zigbee dongle, you may need to restart the container in order for it to see the device.
+See [Accessing-USB-Devices-In-Docker-without-using-privileged.html](http://marc.merlins.org/perso/linux/post_2018-12-20_Accessing-USB-Devices-In-Docker-_ttyUSB0_-dev-bus-usb-_-for-fastboot_-adb_-without-using-privileged.html)
