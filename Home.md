@@ -1,5 +1,5 @@
 # Run Gateway on Synology Nas using Docker Gui
-## **WARNING - Follow this walkthrough at your own risk - Backup your data beforehand - Only use in a test environment**
+###  **WARNING - Follow this walkthrough at your own risk - Backup your data beforehand - Only use in a test environment.**
 
 
 Normally, if you want to give a docker container access to a serial/usb device on a Synology Nas, you need to use SSH and run the container from the command line. The Synology Docker Gui does not include support for such access without setting 'priviledge' to true (which might be considered somewhat insecure, see [docs.docker.com/#runtime-privilege](https://docs.docker.com/engine/reference/run/#runtime-privilege-and-linux-capabilities)).
@@ -56,11 +56,16 @@ to
 "enable_restart_policy" : true,
 ````
 Save the edited file (be careful not to change the file extension to .txt, it must remain as .json)
+
+### Note:
+You may need to replace both occurencies of ttyACM0 with ttyUSB0, depending on the type of USB dongle used. ttyACM0 should work with a Conbee II.
 ## Launch container using imported settings
 In File Station, Upload the edited settings file to your Nas.
-In Docker, select Settings, Import, select the edited settings file, and click Ok.
 
+In Docker, select Settings, Import, select the edited settings file, and click Ok.
 Select the newly created container and click on Action, Start.
+
+That's it. You should now be able to log on to the Gateway via your favourite browser.
 
 ## Notes
 If you unplug and replug your zigbee dongle, you may need to restart the container in order for it to see the device.
