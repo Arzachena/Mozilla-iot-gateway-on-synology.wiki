@@ -1,5 +1,8 @@
 # Run Gateway on Synology Nas using Docker Gui
-Normally, if you want to give a docker container access to a serial/usb device on a Synology Nas, you need to use SSH and run the container from the command line. The Synology Docker Gui does not include support for such access without setting 'priveledge' to true (which might be considered somewhat insecure, see [docs.docker.com/#runtime-privilege](https://docs.docker.com/engine/reference/run/#runtime-privilege-and-linux-capabilities)).
+## **WARNING - Follow this walkthrough at your own risk - Backup your data beforehand - Only use in a test environment**
+
+
+Normally, if you want to give a docker container access to a serial/usb device on a Synology Nas, you need to use SSH and run the container from the command line. The Synology Docker Gui does not include support for such access without setting 'priviledge' to true (which might be considered somewhat insecure, see [docs.docker.com/#runtime-privilege](https://docs.docker.com/engine/reference/run/#runtime-privilege-and-linux-capabilities)).
 
 The following method uses a workaround to overcome this restriction.
 ## Install drivers
@@ -12,20 +15,22 @@ Find Docker in the Package Center and install it.
 If you can't see Docker in the Package Center, check [here](https://www.synology.com/en-us/dsm/packages/Docker) and look for a model which is similar to yours (e.g. for DS416Play this would be DS415+). Go to the [Synology Download Center](https://www.synology.com/en-us/support/download). From the device type, select 4-bay and for the model, select the ``one which is similar to yours . Find Docker in the package list and download the spk file. Now go to the Package Center on your DS416Play and click the Manual Install button.
 ## Download Gateway docker image
 Run Docker, select Registry and search for mozillaiot/gateway. Click Download and select latest.
-## Launch container without usb access (and without restart=true)
-Select Image and click on Launch.
+## Launch container without usb access
+Open File Station and Create New Shared Folder and make a shared folder where the gateway will store all it's files and logs, etc.
 
-Click on Advanced Settings. On the first tab do nothing (if you select Enable auto-restart, it seems to interfere with removing the container - which we will need to do later)
+In Docker select Image and click on Launch.
 
-Open the File Station app and Create New Shared Folder and make a shared folder where the gateway will store all it's files and logs, etc.
-(back to Docker) On the Volume tab, select Add Folder, and select the shared folder that you created in the previous step. In the Mount path box type /home/node/.mozilla-iot.
+Click on Advanced Settings. On the first tab do nothing.
+
+On the Volume tab, select Add Folder, and select the shared folder that you created in the previous step. In the Mount path box type /home/node/.mozilla-iot.
 
 In the Network tab select Use the same network as Docker Host.
-Click Next, Click Apply.
+Click Apply, Next, Apply.
 ## Export settings
-When the container is up and running (i.e. after a minute or two), click on Container, select mozillaiot-gateway1 and click on Settings, Export. Select Destination, Export to local computer, and save it somewhere.
+When the container is up and running (i.e. after a minute or two), click on Container, select mozillaiot-gateway1 and click on Settings, Export. Export to local computer, and save it somewhere.
 ## Delete container
 Click on Action, Stop, and when it has stopped click on Action, Delete. Then wait for the container to disappear (usually takes several minutes).
+You may get an "Operation Failed" message. This can be ignored - just wait and the container will eventually disappear.
 ## Edit usb access (and restart=true) into settings
 Open the exported Settings file with a text editor (e.g. Notepad) and replace the line:    
 ````
@@ -42,8 +47,20 @@ with:
    ],
 ````
 
+and change
+````
+"enable_restart_policy" : false,
+````
+to
+````
+"enable_restart_policy" : true,
+````
+Save the edited file (be careful not to change the file extension to .txt, it must remain as .json)
 ## Launch container using imported settings
+In File Station, Upload the edited settings file to your Nas.
+In Docker, select Settings, Import, select the edited settings file, and click Ok.
 
+Select the newly created container and click on Action, Start.
 
 ## Notes
 If you unplug and replug your zigbee dongle, you may need to restart the container in order for it to see the device.
